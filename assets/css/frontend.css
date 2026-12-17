@@ -1,0 +1,401 @@
+/**
+ * Frontend Styles for AI Dress Generator
+ */
+
+/* Main Container */
+.aidg-generator-wrapper {
+	background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+	padding: 40px 20px;
+	min-height: 100vh;
+	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+.aidg-container {
+	max-width: 900px;
+	margin: 0 auto;
+	background: white;
+	border-radius: 12px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+	overflow: hidden;
+}
+
+/* Header */
+.aidg-title {
+	font-size: 2.5rem;
+	color: #1a1a1a;
+	text-align: center;
+	margin: 0;
+	padding: 40px 20px 10px;
+	font-weight: 700;
+	letter-spacing: -0.5px;
+}
+
+.aidg-subtitle {
+	text-align: center;
+	color: #666;
+	font-size: 1.1rem;
+	margin: 0 0 40px;
+	padding: 0 20px;
+	line-height: 1.6;
+}
+
+/* Form Section */
+.aidg-form-section {
+	padding: 0 40px 40px;
+}
+
+.aidg-form {
+	display: grid;
+	gap: 25px;
+}
+
+.aidg-form-group {
+	display: flex;
+	flex-direction: column;
+}
+
+.aidg-label {
+	display: flex;
+	align-items: center;
+	font-weight: 600;
+	color: #1a1a1a;
+	margin-bottom: 10px;
+	font-size: 0.95rem;
+	gap: 5px;
+}
+
+.required {
+	color: #e74c3c;
+	font-size: 1.2rem;
+}
+
+.aidg-input,
+.aidg-textarea {
+	padding: 12px 15px;
+	border: 2px solid #ddd;
+	border-radius: 6px;
+	font-size: 1rem;
+	font-family: inherit;
+	transition: all 0.3s ease;
+	background: white;
+}
+
+.aidg-input:focus,
+.aidg-textarea:focus {
+	outline: none;
+	border-color: #3498db;
+	box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+	background: #f9fbfd;
+}
+
+.aidg-textarea {
+	resize: vertical;
+	min-height: 100px;
+	font-family: inherit;
+}
+
+.aidg-color-input {
+	display: flex;
+	gap: 12px;
+	align-items: center;
+}
+
+.aidg-color-picker {
+	width: 60px;
+	height: 44px;
+	border: 2px solid #ddd;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.aidg-color-picker:hover {
+	border-color: #3498db;
+}
+
+.aidg-color-input .aidg-input {
+	flex: 1;
+}
+
+small {
+	font-size: 0.85rem;
+	color: #999;
+	margin-top: 6px;
+}
+
+/* Buttons */
+.aidg-btn {
+	padding: 12px 28px;
+	border: none;
+	border-radius: 6px;
+	font-size: 1rem;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.3s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	text-decoration: none;
+	text-align: center;
+	justify-content: center;
+}
+
+.aidg-btn-primary {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+	color: white;
+	width: 100%;
+	font-size: 1.1rem;
+	padding: 14px 28px;
+	box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.aidg-btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.aidg-btn-primary:active {
+	transform: translateY(0);
+}
+
+.aidg-btn-secondary {
+	background: #f0f0f0;
+	color: #1a1a1a;
+	border: 2px solid #ddd;
+	flex: 1;
+}
+
+.aidg-btn-secondary:hover {
+	background: #e8e8e8;
+	border-color: #999;
+}
+
+.aidg-btn-success {
+	background: #27ae60;
+	color: white;
+	flex: 1;
+}
+
+.aidg-btn-success:hover {
+	background: #229954;
+	text-decoration: none;
+}
+
+/* Results Section */
+.aidg-results-section {
+	padding: 40px;
+	animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(20px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.aidg-results-section h2 {
+	margin-top: 0;
+	color: #1a1a1a;
+	font-size: 1.8rem;
+	margin-bottom: 30px;
+}
+
+.aidg-results-content {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 40px;
+	align-items: start;
+}
+
+.aidg-image-container {
+	position: relative;
+	padding-top: 100%;
+	border-radius: 12px;
+	overflow: hidden;
+	background: #f5f5f5;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.aidg-result-image {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.aidg-result-info {
+	display: flex;
+	flex-direction: column;
+	gap: 30px;
+}
+
+.aidg-prompt-section h3 {
+	color: #1a1a1a;
+	margin-top: 0;
+	font-size: 1.1rem;
+}
+
+.aidg-prompt-text {
+	background: #f9fbfd;
+	padding: 16px;
+	border-left: 4px solid #667eea;
+	border-radius: 6px;
+	color: #333;
+	line-height: 1.6;
+	font-size: 0.95rem;
+	margin: 0;
+	max-height: 200px;
+	overflow-y: auto;
+}
+
+.aidg-actions {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.dashicon {
+	font-size: 1.2rem;
+	display: inline-block;
+}
+
+/* Loading State */
+.aidg-loading {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 80px 40px;
+	text-align: center;
+	animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+.aidg-spinner {
+	width: 50px;
+	height: 50px;
+	border: 4px solid #f0f0f0;
+	border-top-color: #667eea;
+	border-radius: 50%;
+	animation: spin 0.8s linear infinite;
+	margin-bottom: 20px;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.aidg-loading p {
+	color: #666;
+	font-size: 1.1rem;
+	margin: 0;
+}
+
+/* Error Message */
+.aidg-error-message {
+	background: #ffe0e0;
+	border: 2px solid #e74c3c;
+	border-radius: 6px;
+	padding: 16px 20px;
+	color: #c0392b;
+	margin: 20px 40px;
+	font-weight: 500;
+	animation: slideIn 0.3s ease;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.aidg-title {
+		font-size: 1.8rem;
+		padding: 30px 20px 10px;
+	}
+
+	.aidg-subtitle {
+		font-size: 0.95rem;
+	}
+
+	.aidg-form-section,
+	.aidg-results-section {
+		padding: 20px;
+	}
+
+	.aidg-results-content {
+		grid-template-columns: 1fr;
+		gap: 30px;
+	}
+
+	.aidg-actions {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.aidg-btn-secondary,
+	.aidg-btn-success {
+		flex: 0 1 calc(50% - 6px);
+	}
+
+	.aidg-btn-secondary:nth-child(3) {
+		flex: 1 0 100%;
+	}
+
+	.aidg-generator-wrapper {
+		padding: 20px 10px;
+	}
+}
+
+@media (max-width: 480px) {
+	.aidg-title {
+		font-size: 1.5rem;
+	}
+
+	.aidg-form-section,
+	.aidg-results-section,
+	.aidg-loading {
+		padding: 20px;
+	}
+
+	.aidg-btn {
+		font-size: 0.9rem;
+		padding: 10px 16px;
+	}
+
+	.aidg-btn-primary {
+		padding: 12px 20px;
+	}
+
+	.aidg-actions {
+		flex-direction: column;
+	}
+
+	.aidg-btn-secondary,
+	.aidg-btn-success {
+		flex: 1 0 100%;
+	}
+}
+
+/* Print Styles */
+@media print {
+	.aidg-form-section,
+	.aidg-actions,
+	.aidg-btn {
+		display: none;
+	}
+}
